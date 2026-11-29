@@ -5,7 +5,7 @@ Use this reference after observing the video. The output should feel like a prod
 ## Core Formula
 
 高质量 AI 视频提示词 =
-真实拍摄约束 + 原生手机质感 + 拍摄关系/主体数量 + 可信人物 + 职业身体痕迹 + 本地化场景 + 产品物理细节 + 前 3 秒卖点钩子 + 自然产品显著性 + 画面信息密度 + 流程阶段锁 + 工具/材料身份锁 + 物理效果分布锁 + 可验证动作 + 结果展示 + 0 秒起始口播/声音 + 口播/音频信息密度 + 连续现场声床 + 动作同步音频峰值 + 明确禁用项。
+真实拍摄约束 + 平台/市场语法 + 原生手机质感 + 拍摄关系/主体数量 + 可信人物 + 职业身体痕迹 + 本地化场景 + 产品物理细节 + 前 3 秒卖点钩子 + 自然产品显著性 + 画面信息密度 + 流程阶段锁 + 工具/材料身份锁 + 物理效果分布锁 + 可验证动作 + 结果展示 + 0 秒起始口播/声音 + 口播/音频信息密度 + 连续现场声床 + 动作同步音频峰值 + 明确禁用项。
 
 高质量电商带货视频提示词 =
 产品卖点 + 前 3 秒产品识别/卖点钩子 + 可信使用场景 + 符合物理/事实的证明动作 + 真实反应/结果 + 购买暗示 + 反扭曲约束。
@@ -21,6 +21,10 @@ For product-led videos, also ask:
 If the clip is ecommerce, also ask:
 
 如果只看前 3 秒、只听前 3 秒，观众是否已经知道：卖的是什么产品、解决什么痛点、为什么值得继续看？如果答案是否定的，提示词需要把开场改成“产品身份 + 痛点/卖点 + 证明动作开端”的压缩信息包，而不是只写人物、场景或氛围。
+
+For cross-platform or cross-country videos, also ask:
+
+这条视频的“平台语法”和“市场语境”是什么？是抖音电商、快手老铁口播、小红书种草、视频号熟人信任、B 站知识/评测、TikTok Shop、Reels 生活方式、YouTube Shorts 教程、还是普通 UGC/repost？它的语言、字幕、CTA、人物关系、室内/街景/店铺/工地/家庭背景、包装和消费习惯属于哪个市场？如果用户没有要求改市场，就保留原片市场；如果用户要求跨市场复刻，只迁移可迁移的结构和卖点，不照搬不属于目标市场的 UI、口播、道具和文化习惯。
 
 Before product prominence, also ask:
 
@@ -78,12 +82,48 @@ When the user provides reference prompts, also ask:
 
 ### 1. Basic Video Envelope
 
-- platform or style: TikTok, Reels, YouTube Shorts, UGC, cinematic, vlog, product demo
+- platform or style: 抖音、快手、小红书、视频号、Bilibili、TikTok、TikTok Shop、Reels、YouTube Shorts、UGC、cinematic、vlog、product demo、livestream cut、review、tutorial
 - duration: infer exact or approximate seconds
 - aspect ratio: 9:16, 16:9, 1:1
 - continuity: one-take, fixed camera, handheld follow, multiple shots, cuts
 - subtitles, on-screen text, logo, BGM, voiceover
 - image quality and finish: low-bitrate phone repost, high-resolution polished render, CCTV, dashcam, webcam, news footage, archival, etc.
+
+### 1.1. Platform and Market Grammar
+
+Always identify the platform and market layer before writing the final prompt. Do not default to one country, one platform, or one creator style.
+
+Capture:
+
+- source platform grammar: 抖音、快手、小红书、视频号、Bilibili、TikTok、TikTok Shop、Instagram Reels、YouTube Shorts、Facebook/Meta Reels、livestream-cut, repost, street interview, tutorial, review, local ecommerce, etc.
+- target platform: preserve source platform unless the user asks to adapt to another platform
+- source market: country/region/language/dialect only when visible or audible; if uncertain, say it is inferred and keep the prompt flexible
+- dialogue language: Mandarin, Cantonese, English, Spanish, Portuguese, Japanese, Korean, Thai, Vietnamese, Arabic, Hindi, Indonesian, etc.; keep dialogue in the source or requested language
+- creator relation: seller, buyer, reviewer, worker, passerby, friend filming, family member, store clerk, livestream host, expert, ordinary user
+- platform surface: subtitle density, on-screen text style, UI/watermark behavior, CTA style, comment/reply framing, price/coupon mention, shop tag, "link in bio", "橱窗/小黄车/点左下角", "save/share/follow" cues
+- market props: packaging language, wall signs, outlets, furniture, vehicles, street/store layout, payment/shopping habits, clothing cuts, home size, climate, work safety habits, background noise
+
+Use a three-layer transfer rule:
+
+1. **Universal layer**: product category, pain point, proof action, camera role, physical logic, audio/action sync, continuity. This transfers across countries.
+2. **Platform layer**: pacing, subtitles, hook phrasing, CTA, creator posture, UI-like surface. This should match the source or requested target platform.
+3. **Market layer**: language, local props, setting, packaging, signage, social behavior, accent/dialect, shopping cue. This should match the observed or requested market.
+
+If the user says "不局限于某个国家" or the target is unknown, write the prompt with neutral placeholders where needed:
+
+- `{目标平台}`
+- `{目标市场/国家}`
+- `{目标语言/口音}`
+- `{本地家居/街道/店铺/工地信号}`
+- `{本地化购买引导}`
+
+Avoid country/platform drift:
+
+- Do not turn a 抖音/快手 clip into TikTok Shop just because it is ecommerce.
+- Do not turn a TikTok/Reels clip into Chinese livestream-commerce style unless requested.
+- Do not keep Chinese packaging, Chinese signs, US outlets, Japanese subtitles, Spanish dialogue, or platform-specific CTA if adapting to a market where those would be incoherent.
+- Do not erase local evidence into a generic clean global showroom.
+- Do not use stereotypes as shortcuts; use visible, concrete behavior, objects, language, and environment.
 
 ### 1.5. Comparison Loop for Failed Generations
 
@@ -92,6 +132,8 @@ If the user provides one or more generated attempts:
 1. Build comparable evidence first: contact sheets, matched timestamp frames, or a short shot list for the reference and each attempt.
 2. Diagnose differences across these axes:
    - visual hierarchy: what is the real main event, and what did the generated video make too important?
+   - platform grammar: whether pacing, subtitle density, CTA, creator posture, UI surface, and hook language fit the source or requested platform
+   - market/language fit: whether dialogue language, accent/dialect, local props, signage, packaging, home/street/store/jobsite cues, and social behavior fit the observed or requested market
    - camera role: whether first-person, coworker-filmed, selfie, tripod, or over-the-shoulder perspective matches the reference
    - subject count: whether one visible performer became two people, duplicate bodies, camera-wearer legs, or impossible limbs
    - product prominence: whether the product is visible early enough, large enough, and present during the proof action instead of only in the CTA
@@ -111,6 +153,7 @@ If the user provides one or more generated attempts:
    - occupational credibility: whether the person looks like a worker/athlete/cook/mechanic/etc. rather than a clean influencer or office worker in costume
    - body texture: hair flyaways, sweat, pores, dust on clothes, scuffed shoes, dirty gloves or hands, glove continuity, uneven sleeve wrinkles
    - local authenticity: whether identity cues, language/accent, jobsite type, tools, clothing, tattoos, grooming, and behavior fit the target country/market
+   - platform adaptation errors: whether the generated attempt imported wrong-market text, wrong CTA, wrong subtitle style, wrong shop cue, wrong signage, or wrong creator relationship
    - finish: raw phone footage vs polished ad, clean render, cinematic grading, or overly sharp high-production look
    - audio/text: subtitles, watermark, BGM, TTS, dialogue language, environmental sound, whether sound begins at 0.0 seconds or starts late, whether pauses keep room tone or become digital silence, whether visible actions create matching transient peaks
    - audio information density: whether the first spoken phrase and early sounds communicate product, pain, proof, urgency, or trust rather than only ambience or filler
@@ -128,6 +171,8 @@ If the user provides one or more generated attempts:
    - vague "UGC/realistic" wording let the model choose a clean influencer demo
    - character details were too generic, so the model created salon hair, smooth skin, clean clothes, clean hands, and office-worker body language
    - local identity was underspecified, so the model created a location-neutral clean presenter instead of a person who belongs to the observed market and jobsite
+   - platform/market layer was missing, so the model defaulted to a generic TikTok/US/China/studio style instead of the observed platform and local context
+   - cross-market adaptation was not separated from recreation, so the model copied the wrong language, signage, packaging, UI cue, or CTA into the target market
    - missing glove/hand locks let the model switch between gloves and bare hands, or make hands too clean for the task
    - audio was described too generally, so the model delayed speech, muted the opening, generated mouth movement without voice, or made visible actions nearly silent
    - opening dialogue was too generic, so the clip began with greetings or ambience instead of product/pain-point information
@@ -291,19 +336,26 @@ Important: product prominence must not override camera role. If the reference is
 
 Use this formula:
 
-国家地区 + 具体地点 + 时间光线 + 背景道具 + 人群状态 + 不完美痕迹。
+平台语法 + 国家地区/市场 + 具体地点 + 时间光线 + 背景道具 + 人群状态 + 不完美痕迹。
 
 Good scene details include:
 
 - ground, wall, furniture, storefront, vehicle, tools, signs, background people
-- local markers: US suburb, Miami evening street, Mexican market, American mall
+- local markers: 中国县城街边店、国内电梯间/出租屋/小区楼道、东南亚夜市、日本便利店、韩国公寓厨房、美国郊区车库、拉美集市、欧洲小公寓、中东商场、非洲户外摊位, etc.
+- platform markers: 抖音强节奏口播/字幕、小红书种草测评、快手熟人感口播、视频号生活化信任、B 站评测讲解、TikTok Shop 快速痛点证明、Reels 生活方式、Shorts 教程压缩
 - imperfections: dust, sweat, clutter, noise, crowd blocking, uneven handheld motion
 
 Avoid generic "beautiful background" unless the reference video is clearly staged.
 
+For domestic Chinese UGC, use concrete local markers when visible or desired: tiled apartment floors, balcony drying racks, elevator hallway, express boxes, plastic stools, induction cooker, QR-code payment signs, Chinese packaging, community storefronts, wet market noise, 电动车/小区门禁, Mandarin or dialect-like casual speech, platform-style subtitles, and ordinary clutter. Avoid turning the scene into a US suburban home, a luxury showroom, or a generic international studio.
+
 For US/LatAm construction or trade UGC, use concrete local markers when visible or desired: unfinished wood framing, cinder block or drywall, orange extension cords, plastic buckets, measuring tape clipped to a belt, used trowels, work trucks outside frame, sun-bleached T-shirts, bilingual English/Spanish speech, and ordinary jobsite mess. Avoid turning the scene into a clean international showroom, an empty architectural render, or a perfectly lit product-demo corner.
 
 For US home UGC, especially TikTok Shop or Reels product clips, use concrete household markers instead of generic "living room": beige or off-white rental walls, gray sectional sofa, carpet or area rug, blinds or vertical blinds, scattered laundry, slippers, plastic water cup, extension cord, power strip, kids' toys, pet hair, wall outlet plates, casual daylight from a side window, and slightly cramped phone framing. Avoid showroom-clean apartments, empty beige walls, perfectly arranged furniture, luxury decor, hotel-room lighting, and influencer studio posture unless the reference shows that.
+
+For East/Southeast Asian local clips, look for smaller-room layouts, tiled walls/floors, balcony utility areas, compact kitchens, convenience stores, night-market stalls, humid outdoor lighting, scooters/motorbikes, plastic stools, local packaging languages, and dense street sound. Preserve these if present; do not replace them with US home or generic TikTok Shop scenery.
+
+For Europe/Middle East/Africa/other markets, infer from visible evidence such as architecture, outlets, street signs, store shelving, clothing, transport, weather, interior scale, languages, and social distance. If the evidence is weak, use a platform-neutral scene and avoid fake specificity.
 
 ### 4. Character Credibility
 
@@ -349,20 +401,20 @@ If a generated attempt looked too clean, add direct negatives:
 
 ### 4.4. Local Authenticity Locks
 
-Use this when the user says the character does not feel local, or when the reference depends on a specific market such as US, LatAm, Japan, China, Europe, or a local trade scene.
+Use this when the user says the character does not feel local, when the source platform/market is important, or when adapting across markets such as China, US, LatAm, Japan, Korea, Southeast Asia, Europe, Middle East, India, Africa, or a local trade scene.
 
 Write the desired identity positively:
 
-- target market and community: "US Southwest / Southern California / Texas jobsite", "Mexican-American or Latino construction worker", "bilingual English-Spanish worksite banter"
-- visible local signals: sun-tanned skin, short practical haircut with imperfect edges, neck or forearm tattoos if present in the reference, faded graphic work T-shirt, brown leather tool belt, scuffed tape measure, dusty boots, used trowel, drywall/cement dust
-- behavior: brief eye contact with the phone, most attention on the task, casual worker-to-worker tone, small pauses and filler words, not a scripted studio delivery
-- language: choose the actual or target language; for US trade UGC, Spanglish or casual American English/Spanish can be more local than neutral narration
+- target market and community: "国内小红书家居种草", "抖音电商口播", "快手熟人感带货", "US Southwest / Southern California / Texas jobsite", "Japanese convenience-store review", "Thai night-market demo", "Brazilian home cleaning UGC"
+- visible local signals: platform subtitles, packaging language, home layout, street/store signage, local tools, clothing cuts, work habits, weather/climate marks, ordinary clutter, payment/shopping cues
+- behavior: brief eye contact with the phone, most attention on the task, casual local speech rhythm, small pauses and filler words, not a scripted studio delivery unless the reference is studio/live-commerce
+- language: choose the actual or target language; use natural local phrasing instead of neutral translated narration. For China use Mandarin/dialect-like spoken Chinese when appropriate; for US trade UGC, Spanglish or casual American English/Spanish can be more local than neutral narration; for other markets choose the visible or requested language.
 
 Avoid protected-class negative prompts. Do not write "not [ethnicity]". Instead, state the desired local identity, styling, voice, and behavior in enough concrete detail that the model has a clear target.
 
 If generated output looked location-neutral, add direct negatives:
 
-- no generic clean presenter, no showroom model, no office-worker grooming, no K-pop/fashion-influencer hair styling, no perfectly symmetrical beauty face, no pristine T-shirt, no empty render-like jobsite, no polished brand-commercial posture.
+- no generic clean presenter, no wrong-platform creator style, no wrong-market packaging/signage, no showroom model, no office-worker grooming, no fashion-influencer hair styling unless the reference is fashion content, no perfectly symmetrical beauty face, no pristine T-shirt, no empty render-like jobsite, no polished brand-commercial posture.
 
 ### 5. Camera Discipline
 
@@ -548,12 +600,14 @@ For resistance-band clips, write direct locks:
 If the user provides a prompt document or examples, extract a small style profile and follow it:
 
 - opening: whether examples start with "15秒 TikTok..." or a slash title
-- section order: product, product features, style, character, scene, action/dialogue, light, sound, negative constraints
+- section order and exact labels: preserve the user's module names and their order instead of translating them into a different framework
 - density: compact paragraph script vs many labeled sections
 - duration grammar: whether actions are timestamped or written as continuous beats
 - dialogue style: language, oral tone, whether each action has a line
 - constraint style: embedded in the paragraph or collected at the end
 - length: approximate the reference length for similar tasks; do not make the prompt much longer unless needed for safety or physical correctness
+
+For modular production prompts, keep the output modular. If the reference uses modules such as `基础属性`, `拍摄关系`, `场景`, `人物`, `主体产品`, `镜头运动`, `动作顺序（严格按时间推进）`, `声音要求`, `台词严格对应画面`, `真实质感`, `物理与连续性逻辑`, and `负面约束`, preserve those headings and order. For narrative references, `主体产品` may become `剧情主体/主体产品` only when the original clip is not yet product-led. Do not wrap a concise modular reference inside a larger alternative template.
 
 When matching a reference prompt, preserve its useful common rules:
 
@@ -567,6 +621,16 @@ When matching a reference prompt, preserve its useful common rules:
 Avoid overfitting accidental mistakes in the reference. Preserve the style, not typos, contradictions, or impossible instructions.
 
 ### 7. Audio and Dialogue
+
+#### Subtitle/Audio Interpretation Lock
+
+Visible subtitles, spoken audio, voiceover, music, ambience, and action sounds are separate evidence and output layers.
+
+- User says `忽略字幕`, `不要字幕`, or `不生成字幕`: do not generate visible captions, stickers, labels, or text overlays, but still inspect and preserve the original audio unless the user explicitly says to ignore, mute, replace, or redesign the sound.
+- Burned-in subtitles may be used to verify uncertain ASR words, speaker changes, product names, and fast dialogue. They are evidence, not automatically part of the generated visual surface.
+- For close recreation, build an alignment before writing: `timecode + speaker + reliable verbatim line + mouth/voiceover relation + synchronized visible action + continuous sound bed/action transient + story or selling function`.
+- If audio and subtitles disagree, prefer clearly audible speech; mark any unresolved wording as uncertain. Do not silently invent a line, delete dialogue, or convert visible talking into generic narration.
+- In the final prompt, state both requirements when appropriate: `保留逐句口播与声音，但画面不生成字幕或文字贴纸`.
 
 Specify concrete sound sources:
 
@@ -586,7 +650,7 @@ For any video where the reference has speech, mouth movement, tool sounds, or an
 - "口播与嘴型同步；如果人物张嘴，必须同时有对应声音。"
 - "前 3 秒持续有环境底噪、动作声和短口播，不要延迟到 3 秒后才开始说话。"
 
-If exact transcription is unavailable, provide plausible short lines in the correct language and cadence. Do not leave talking clips with only "natural dialogue"; that often lets the model drop the opening audio.
+If exact transcription is unavailable, provide plausible short lines only for an explicitly requested adaptation and label them as adapted lines. For close recreation, state the transcription uncertainty and request or use reliable audio/subtitle evidence instead of inventing speech. Do not leave talking clips with only "natural dialogue"; that often lets the model drop the opening audio.
 
 When a successful generation fixes an earlier silent opening, preserve the audio pattern explicitly in the next prompt: first-second action sound, first spoken phrase, continuous ambience, and a negative line banning delayed speech. Do not shorten this back to "natural口播" unless silence is acceptable.
 
@@ -629,7 +693,7 @@ Use only relevant exclusions:
 
 - no subtitles, no BGM, no text overlay
 - no studio lighting, no cinematic color grading, no ad-like posing
-- no Chinese signs/packaging if target market is US/LatAm
+- no wrong-market signs/packaging/UI/CTA, e.g. no Chinese signs if adapting to US/LatAm, no US outlet/living-room cues if preserving a Chinese domestic clip, no TikTok Shop CTA if preserving 小红书种草 unless requested
 - no product deformation, wrong color, wrong logo, warped hands/fingers
 - no scene jump, clothing change, identity change, unrelated people stealing focus
 - no cartoon, anime, plastic skin, excessive smoothing
@@ -656,6 +720,7 @@ Target negative constraints at observed or likely drift:
 - If the task has factual errors: no wrong connection points, no impossible tool angle, no floating or penetrating objects, no physically impossible before/after, no fake exaggerated result.
 - If the product benefit is unclear: no generic lifestyle montage, no unrelated task stealing focus, no beauty shot that fails to show the selling point.
 - If the audio carries too little information: no low-volume background-only audio, no delayed product mention, no filler-only opening line, no action without matching sound, no pauses that erase the room tone or proof-action texture.
+- If platform/market fit is wrong: no wrong-platform CTA, no imported subtitle style, no mismatched language/accent, no wrong-country packaging/signage, no generic global showroom, no replacing observed domestic/overseas home layouts with a different market's default room.
 
 ## Copy-Ready Output Template
 
@@ -667,6 +732,14 @@ Target negative constraints at observed or likely drift:
 真实手机竖屏 {画幅}，{第一/第三人称}，{手持/固定}，{一镜到底/多镜头}。
 全片{有/无}字幕，{有/无}背景音乐，保留{环境音、动作音、人物口播}。
 整体是{素人 UGC / 真实街拍 / 工地实拍 / 商场顾客视角}质感，不要广告棚拍，不要过度精修。
+
+【平台/市场适配】
+源平台语法：{抖音/快手/小红书/视频号/B 站/TikTok/TikTok Shop/Reels/Shorts/普通 UGC 等}
+目标平台：{如未指定则保持源平台语法}
+目标市场/语言：{国家地区、语言/方言/口音、字幕/口播习惯、购买引导方式}
+保留的通用结构：{产品痛点、证明动作、机位、节奏、物理逻辑}
+需要本地化的元素：{包装/标识/家居/街景/店铺/工地/CTA/价格或优惠表达}
+禁止错配：{不要把国内视频改成海外 TikTok 风，不要把海外视频改成中国直播带货风，除非用户明确要求}
 
 【原生手机质感】
 {低/中码率感、轻微压缩、手机自动曝光/对焦、局促距离、偶然裁切、普通光线、背景杂乱、哪些高制作感必须避免}
@@ -690,7 +763,7 @@ Target negative constraints at observed or likely drift:
 {剪刀、刮板、美工刀、滚筒、喷瓶、膜片、背膜、边角料等必须保持的具体形态；禁止替换成哪些相似但错误的工具或材料}
 
 【场景】
-{国家地区、具体地点、时间、光线、天气、背景道具、人群、杂乱程度、不完美细节}
+{平台语法、国家地区/市场、具体地点、时间、光线、天气、背景道具、人群、杂乱程度、不完美细节}
 
 【人物】
 {年龄、身份、职业、穿着、状态、表情、语言、是否露脸、与产品关系}
@@ -738,7 +811,7 @@ Target negative constraints at observed or likely drift:
 {第一句话如何点明产品/痛点/卖点；哪些动作声证明真实使用；哪些停顿仍保留底噪；禁止泛泛低音量背景声替代口播或动作声}
 
 【负面约束】
-不要{字幕/BGM/中文标识/棚拍/产品变形/手指畸形/场景跳变/过度磨皮/无关抢镜等}
+不要{不符合目标市场的标识/包装/UI/CTA、字幕/BGM/棚拍/产品变形/手指畸形/场景跳变/过度磨皮/无关抢镜等}
 ```
 
 ## Compact Ecommerce Script Template
@@ -756,6 +829,7 @@ Use this when the user's reference prompts are compact TikTok Shop scripts rathe
 工具/材料身份：{工具和材料的具体形态；哪些相似替换必须禁止}
 原生手机质感：{低/中码率感、压缩、手持抖动、局促距离、自动曝光、普通光线、杂乱背景、避免广告感}
 风格：{地区/平台/UGC质感/镜头方式/一镜到底或剪辑/无字幕无BGM/保留真实声音}
+平台/市场：{源平台语法、目标平台、目标市场、语言/字幕/CTA、本地场景信号；未指定跨市场时保留原片市场}
 人物：{身份、年龄、地域信号、穿着、状态、与产品关系}
 人物真实度：{毛发、脸、手/手套、衣物、鞋、汗/灰尘、身体受力、职业习惯}
 场景：{具体地点、环境杂物、光线、不完美痕迹}
@@ -769,6 +843,7 @@ Use this when the user's reference prompts are compact TikTok Shop scripts rathe
 声音：{0.0 秒起的连续环境声床、动作音、口播、停顿时的底噪；剪/撕/刮/裁/敲等动作的同步瞬态声；禁止噪声门式静音}
 音频信息密度：{第一句点明产品/痛点/卖点；中段口播和动作声持续补充证明；禁止只有低音量环境声或寒暄}
 不要：{水印、字幕、BGM、场景跳变、产品形变、物理错误、手指畸形等}
+不要错配：{不要出现不属于目标市场的平台 CTA、包装文字、家居/街景/店铺信号、语言口音或字幕风格}
 ```
 
 ## Self-Check Before Finalizing
@@ -781,6 +856,8 @@ Use this when the user's reference prompts are compact TikTok Shop scripts rathe
 - Does the opening combine product identity, pain/benefit, and the start of a proof action rather than only ambience or setup?
 - Does every 1-3 second beat carry product, pain, proof, result, trust, or CTA information?
 - Are character, language, and location coherent?
+- Are platform grammar, target market, language, CTA, packaging/signage, home/street/store/jobsite cues coherent?
+- If adapting across markets, did you keep universal proof logic while localizing only platform and market surfaces?
 - Is there a proof action for product value?
 - For installation or surface-application clips, are the process phases in the right order and are final-state shots prevented from appearing too early?
 - For installation or surface-application clips, did the tools and material keep their identity instead of drifting into similar but wrong objects?

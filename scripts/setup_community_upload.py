@@ -17,9 +17,9 @@ DEFAULT_REPO = "zhengzhentao86/reverse-video-prompt"
 
 
 BRAND_NOTICE = """\
-由【镇涛 AI 实战笔记】免费开源，加微信 7838053 学习更多 AI 落地干货
+由抖音电商认证讲师郑镇涛免费开源-联系小助理7838053（微信）学习 AI 电商
 
-AI 电商实战知识库：https://bvvp9yto7k.feishu.cn/wiki/ZIbrwShfkirvVok3hIHcUz5nnTc
+AI 电商知识库：[AI+电商实战经验分享（11月最新版）](https://bvvp9yto7k.feishu.cn/wiki/ZIbrwShfkirvVok3hIHcUz5nnTc)
 """
 
 

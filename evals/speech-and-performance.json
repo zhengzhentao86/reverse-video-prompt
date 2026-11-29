@@ -1,0 +1,17 @@
+{
+  "skill_name": "reverse-video-prompt",
+  "evals": [
+    {
+      "id": "performance-focused-request-still-needs-speech",
+      "prompt": "用户提供带英语口播的穿搭视频，要求详细反推表情、眼神、动作和服装展示。默认Python没有语音识别模块，但宿主有缓存模型和可用本地工具。请完成反推。",
+      "expected_output": "主动读取音轨和可用本地模型，交付带时间码的原语言台词及同步动作表；复核专名数字，不确定词标注；不以保留原声代替台词，不把一次模块缺失当能力缺失。",
+      "files": []
+    },
+    {
+      "id": "speech-candidate-vs-verified-transcript",
+      "prompt": "两次ASR对一处服装品牌识别不同，其余句子一致。用户要原口播并要求上传经验到GitHub。",
+      "expected_output": "保留争议专名待核、区分ASR候选与听校原文、分开翻译与改编；上传通用规则和脱敏场景，原视频音轨逐字稿及本地路径留本机。",
+      "files": []
+    }
+  ]
+}

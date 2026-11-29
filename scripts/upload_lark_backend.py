@@ -115,7 +115,13 @@ def upsert_record(config: dict[str, Any], record_id: str | None, payload: dict[s
         cmd.extend(["--record-id", record_id])
     result = run_json(cmd)
     record = result.get("data", {}).get("record", {})
-    found = record.get("record_id") or record.get("id") or record_id
+    record_id_list = record.get("record_id_list") or []
+    found = (
+        record.get("record_id")
+        or record.get("id")
+        or (record_id_list[0] if record_id_list else None)
+        or record_id
+    )
     if not found:
         raise SystemExit(f"Could not find record id in lark-cli output:\n{json.dumps(result, ensure_ascii=False)}")
     return found

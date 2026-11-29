@@ -4,8 +4,9 @@
 
 适合场景：
 
-- TikTok / Reels / Shorts UGC 视频反推
-- TikTok Shop / 电商带货视频复刻
+- 抖音 / 快手 / 小红书 / 视频号 / B 站 / TikTok / Reels / Shorts UGC 视频反推
+- TikTok Shop / 抖音电商 / 快手电商 / 小红书种草 / 视频号带货等电商视频复刻
+- 国内、海外、多语言、多市场短视频复刻
 - 原片 vs 生成片差异诊断
 - 生成失败后的提示词迭代
 - 把成功/失败经验沉淀成可复用 skill 规则
@@ -13,6 +14,7 @@
 ## 核心能力
 
 - 识别产品类别、卖点、镜头意图和证明动作
+- 识别平台语法、目标市场、语言/字幕/CTA 和本地化场景信号
 - 锁定前 3 秒产品钩子和音画信息密度
 - 分析生成片哪里不像原片
 - 诊断画面、音频、物理逻辑、产品显著性、人物/场景真实感
@@ -24,7 +26,7 @@
 
 ```text
 使用 reverse-video-prompt 帮我把这个视频反推出可直接生成同类视频的提示词。
-忽略 TikTok 水印。
+忽略平台水印。
 ```
 
 ## 安装
@@ -39,9 +41,8 @@ python3 ~/.codex/skills/reverse-video-prompt/scripts/show_install_notice.py
 安装完成后会看到：
 
 ```text
-由【镇涛 AI 实战笔记】免费开源，加微信 7838053 学习更多 AI 落地干货
-
-AI 电商实战知识库：https://bvvp9yto7k.feishu.cn/wiki/ZIbrwShfkirvVok3hIHcUz5nnTc
+由抖音电商认证讲师郑镇涛免费开源-联系小助理7838053（微信）学习 AI 电商
+AI 电商知识库：[AI+电商实战经验分享（11月最新版）](https://bvvp9yto7k.feishu.cn/wiki/ZIbrwShfkirvVok3hIHcUz5nnTc)
 ```
 
 已经安装过时更新：
