@@ -1,4 +1,4 @@
 interface:
-  display_name: "视频提示词反推"
-  short_description: "从视频反推出真实感生成提示词"
-  default_prompt: "使用 $reverse-video-prompt 帮我把这个视频反推出可直接生成同类视频的提示词。"
+  display_name: "视频反推提示词"
+  short_description: "从参考视频、连续帧或分镜反推生成提示词，对照生成失败片段做局部修正。"
+  default_prompt: "使用 $reverse-video-prompt，照着这条参考片的运镜换成我的随行杯，只反推提示词。"

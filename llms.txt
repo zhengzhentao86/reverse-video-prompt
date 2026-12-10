@@ -1,0 +1,13 @@
+# 视频反推提示词 · Reverse-engineer video prompts from reference clips and refine generated attempts
+
+> 视频反推提示词、视频转提示词、爆款复刻、分镜反推、AI 视频复刻。从参考视频、连续帧或分镜反推生成提示词，对照生成失败片段做局部修正。从参考片还原生成指令或对照生成失败时使用。在豆包工作中明确要求专版时用豆包爆款复刻。
+
+有权分析的参考视频或连续帧。排查翻车时再附生成结果和原提示词。
+
+- [Skill](https://github.com/zhengzhentao86/reverse-video-prompt/blob/main/SKILL.md)
+- [Install](https://github.com/zhengzhentao86/reverse-video-prompt/blob/main/docs/INSTALLATION.md)
+- [Example](https://github.com/zhengzhentao86/reverse-video-prompt/blob/main/docs/EXAMPLES.md)
+- [FAQ](https://github.com/zhengzhentao86/reverse-video-prompt/blob/main/docs/FAQ.md)
+- [中文导航](https://zhengzhentao86.github.io/ai-ecommerce-skills/reverse-video-prompt.html)
+
+MIT，详见仓库许可文件。

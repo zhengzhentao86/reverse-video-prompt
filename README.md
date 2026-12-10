@@ -1,4 +1,28 @@
-# reverse-video-prompt
+# 视频反推提示词｜从参考片还原镜头
+
+从参考视频、连续帧或分镜反推生成提示词，对照生成失败片段做局部修正。
+
+[郑镇涛 AI 电商技能库](https://zhengzhentao86.github.io/ai-ecommerce-skills/) · [在线示例](https://zhengzhentao86.github.io/ai-ecommerce-skills/reverse-video-prompt.html) · [English](README_EN.md) · [下载技能包](https://github.com/zhengzhentao86/reverse-video-prompt/releases/latest/download/reverse-video-prompt.zip)
+
+## 这样开始
+
+有权分析的参考视频或连续帧。排查翻车时再附生成结果和原提示词。
+
+> 照着这条参考片的运镜换成我的随行杯，只反推提示词。
+
+**教学示例**　保留桌面低机位与缓慢推近，把原片主体换成参考杯。没有声音证据时单独标明配乐未核实。
+
+```bash
+npx skills add zhengzhentao86/reverse-video-prompt --skill reverse-video-prompt
+```
+
+[安装说明](docs/INSTALLATION.md) · [案例](docs/EXAMPLES.md) · [常见问题](docs/FAQ.md) · [场景选择](docs/USE-CASES.md)
+
+相关技能　[商品视频提示词导演](https://github.com/zhengzhentao86/zhentao-product-video-prompt-writer) · [豆包爆款复刻](https://github.com/zhengzhentao86/doubao-reverse-video-prompt)
+
+**许可**　MIT，详见仓库许可文件。
+
+---
 
 把参考短视频反推出可直接用于 AI 视频模型的提示词，并支持基于生成结果持续迭代。
 
